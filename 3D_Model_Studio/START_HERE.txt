@@ -1,0 +1,73 @@
+3D MODEL STUDIO — Version 1.7
+============================
+Start with Open model > Practice_shapes.glb, then click Top.
+Drag an object to move it. Pull corner squares to resize proportionally or
+use the side squares to stretch one direction. Shift-drag rotates the view.
+Choose measurement units under Fit view, then open Draw shapes / tubes.
+The README covers rulers, handles, drawing, edge styles and tube paths.
+
+This is a standalone program. Extract this entire folder anywhere.
+
+MX Linux:
+  python3.14 model_studio.py
+or run start_linux.sh.
+
+Windows:
+  start_windows.bat
+
+You need Blender 4.x installed and Pillow and NumPy for your Python interpreter.
+No pip-installed bpy is required.
+If Pillow or NumPy is missing, read README.md for the virtual environment steps.
+Blender is detected and version-checked automatically on startup.
+Incorrect old paths (including GLB files) are ignored.
+Use Settings > Auto-detect Blender to search again or Settings >
+Locate Blender manually if installed in an unusual folder.
+The Blender executable and the model file are different: use Open model
+for GLB files. Settings > Blender information shows the detected path.
+
+Open a GLB, click a part, edit it using the right-hand tabs, and
+Save / export as a NEW GLB. Export PNG renders transparent map artwork.
+The sample scene is built automatically on first launch.
+
+See README.md for descriptions and instructions for all features.
+
+NEW: Click Brushes on the right. Choose Inflate, Deflate, Smooth,
+Flatten, Grab, Vertex paint or Face paint. Adjust Radius and Strength.
+Drag with the left mouse button to see the model change as you move.
+Live changes while dragging is ON by default. Release to apply to the
+full-resolution model; wait for the stroke to finish before the next one.
+Escape cancels an active drag. Shift + left drag orbits. Undo restores
+the previous stroke. On dense meshes the live preview is approximate.
+For coarse geometry, select a mesh and use Subdivide selected mesh.
+
+
+VERSION 1.4 CREATIVE TOOLS
+Add tab: 8 primitives, raised text, 3D doodle, 2D drawing and stickers.
+Color tab: scroll down to Surface finish & texture.
+Settings: viewport background color.
+Render preview: inspect full lighting, textures and sticker transparency.
+Read README.md for exact workflows and limitations.
+
+
+VERSION 1.5 LIVE MATERIAL VIEW
+Materials is the default viewport: textures and finishes update during orbit,
+zoom, pan and supported edits. Switch to Fast solid if your model is very large.
+Studio / Warm side / Front light / Texture only changes viewport lighting.
+Speed / Balanced / High changes preview quality, not model geometry.
+Color > Surface finish & texture: preview the finish before applying, then
+Apply surface to commit. Esc cancels an uncommitted finish preview.
+If Materials is unavailable, install the new NumPy dependency with:
+  .venv/bin/python -m pip install -r requirements.txt
+Or run install_linux.sh to create/update the local virtual environment.
+
+
+VERSION 1.6 ARTISTIC SURFACE PAINT
+Brushes tab > choose Paintbrush, Crayon, Pixel Pen, Calligraphy,
+Oil Paint, or Airbrush. Choose color, radius and strength; left-drag
+on the actual mesh. Release to commit the texture. Shift+drag orbits;
+Esc cancels a stroke, Ctrl+Z undoes a committed stroke.
+Use GLB/BLEND export to preserve the artwork.
+A solid mesh without UVs may need one preparation step before painting.
+No new requirements beyond Version 1.5.
+
+VERSION 1.6.1: Parts recognizes one connected object and offers whole-object resizing. It explains why thinning one connected object is not possible, without a Blender traceback.
